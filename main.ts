@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
 
-const root = process.cwd();
+const root = process.env.MAKEFUN_BOT_DIR || import.meta.dirname;
 const out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
 function copyTree(from: string, to: string): void {
@@ -16,8 +16,12 @@ function copyTree(from: string, to: string): void {
   }
 }
 
-rmSync(out, { recursive: true, force: true });
+// Clear the output's contents, never the directory itself: in the grader
+// /output is a mount point owned by the platform, and removing it fails.
 mkdirSync(out, { recursive: true });
+for (const name of readdirSync(out)) {
+  rmSync(join(out, name), { recursive: true, force: true });
+}
 copyTree(join(root, "app"), join(out, "app"));
 copyTree(join(root, "screenshots"), join(out, "screenshots"));
 
