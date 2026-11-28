@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealScope - Real Black Friday &amp; Cyber Monday Deal Finder</title>
+<meta name="description" content="Black Friday and Cyber Monday deals found and checked by an agent: real products, real stores, sale price, usual price, discount and check time on every deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-grid">
+    <div>
+      <p class="brand">Deal<span>Scope</span></p>
+      <h1>Real Black Friday deals, checked one by one</h1>
+      <p class="lede">Every deal below was found and checked by an agent on <strong id="checked-at">28 Nov 2026</strong>: named product, named store, a link to the product at that store, the sale price, the usual price, and an honest call on whether it is really a deal.</p>
+    </div>
+    <div class="head-stats" aria-label="Deal summary">
+      <div class="stat"><strong id="stat-count">13</strong><span>deals checked</span></div>
+      <div class="stat"><strong id="stat-stores">4</strong><span>stores</span></div>
+      <div class="stat"><strong id="stat-best">68%</strong><span>deepest cut</span></div>
+      <div class="stat"><strong id="stat-save">$1,700</strong><span>biggest saving</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filter deals">
+    <label class="search-box">
+      <span class="sr-only">Search deals</span>
+      <input id="search" type="search" placeholder="Search product, store or category..." autocomplete="off">
+    </label>
+    <label>
+      <span>Category</span>
+      <select id="filter-category"></select>
+    </label>
+    <label>
+      <span>Store</span>
+      <select id="filter-store"></select>
+    </label>
+    <label>
+      <span>Discount</span>
+      <select id="filter-discount">
+        <option value="0">Any discount</option>
+        <option value="15">15% or more</option>
+        <option value="25">25% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </label>
+    <label>
+      <span>Sort by</span>
+      <select id="sort">
+        <option value="score">Best deal score</option>
+        <option value="discount">Biggest discount %</option>
+        <option value="saving">Biggest $ saving</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </label>
+  </section>
+
+  <p class="result-line" id="result-line" role="status"></p>
+
+  <section class="grid" id="deal-grid" aria-label="Deals"></section>
+  <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or picking a lower discount.</p>
+
+  <section class="how">
+    <h2>How these deals were checked</h2>
+    <div class="how-grid">
+      <article>
+        <h3>Read at the store</h3>
+        <p>Where a store page could be opened, the price was read on the product page itself. Where it could not, the price was read in a deals source that names the store, and the deal says so.</p>
+      </article>
+      <article>
+        <h3>Discounts that add up</h3>
+        <p>Every percentage on this page is computed from the two prices shown. Best Buy's "Comp. Value" is labelled as such: it is a reference figure, so those verdicts judge the sale price itself.</p>
+      </article>
+      <article>
+        <h3>An honest verdict</h3>
+        <p>Each deal carries a call - strong deal, solid cut, modest cut, doorbuster, or great price with an inflated reference - and the evidence behind it. Small cuts are labelled small.</p>
+      </article>
+    </div>
+    <p class="fineprint">Prices were checked on 28 Nov 2026 (WIB) and can change or sell out. Black Friday is 27 Nov 2026 and Cyber Monday is 30 Nov 2026; several doorbusters above end 28-29 Nov. Always confirm the price on the store page before you pay.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>DealScope - a static deal finder. No tracking, no network requests: every deal on this page ships in its own files.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
